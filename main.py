@@ -94,6 +94,8 @@ def main():
                     hw = om ^ (om & ((om << 1) | (om >> 1)))
                     if (vw | hw).bit_count() * 5 >= om.bit_count() * 4:
                         if cj is None:
+                            import sys
+                            sys.path.insert(0, os.path.dirname(__file__) or '.')
                             from corridor import solve as cj
                         res = cj(data, start, end, r, c, w, s, e)
                         if res != -2:
