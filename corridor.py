@@ -22,11 +22,12 @@ def solve(data, start, end, r, c, w, s, e):
     buckets = [[] for _ in range(128)]
     buckets[0].append(s0 << 3)
     active = 1
+    m128 = M128
     d = pops = 0
     while active:
         slot = d & 127
         if not (active >> slot) & 1:
-            rot = ((active >> slot) | (active << (128 - slot))) & M128
+            rot = ((active >> slot) | (active << (128 - slot))) & m128
             d += (rot & -rot).bit_length() - 1
             if d >= best:
                 return best

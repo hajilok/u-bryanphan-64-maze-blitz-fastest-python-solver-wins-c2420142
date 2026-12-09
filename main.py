@@ -30,18 +30,26 @@ def main():
             continue
         sr, sc = divmod(s, w)
         er, ec = divmod(e, w)
-        md = abs(sr - er) + abs(sc - ec)
+        dr = abs(sr - er)
+        dc = abs(sc - ec)
+        md = dr + dc
         if size >= 2500 and md >= 15:
             sr_s = w if er > sr else -w
             sc_s = 1 if ec > sc else -1
             cur = start + s
-            rr = abs(sr - er)
-            cc = abs(sc - ec)
+            rr = dr
+            cc = dc
             while rr or cc:
-                if cc >= rr and data[cur + sc_s] != 35:
-                    cur += sc_s
-                    cc -= 1
-                elif rr and data[cur + sr_s] != 35:
+                if cc >= rr:
+                    if data[cur + sc_s] != 35:
+                        cur += sc_s
+                        cc -= 1
+                    elif rr and data[cur + sr_s] != 35:
+                        cur += sr_s
+                        rr -= 1
+                    else:
+                        break
+                elif data[cur + sr_s] != 35:
                     cur += sr_s
                     rr -= 1
                 elif cc and data[cur + sc_s] != 35:
@@ -80,8 +88,8 @@ def main():
                 break
             rem ^= f1 | f2
             if lim and steps >= lim:
-                lim = 0
-                if f1.bit_count() + f2.bit_count() <= (12 if cj else 6):
+                lim = 180 if lim == 20 else 0
+                if f1.bit_count() + f2.bit_count() <= (12 if (cj or not lim) else 6):
                     vw = om ^ (om & ((om << w) | (om >> w)))
                     hw = om ^ (om & ((om << 1) | (om >> 1)))
                     if (vw | hw).bit_count() * 5 >= om.bit_count() * 4:
